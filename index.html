@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talha King - MAX POWER</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Poppins:wght@300;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #FFD700;
+            --neon: #00E5FF;
+            --melt-pink: #ff007f;
+            --bg: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --cyan: #00f2ff;
+            --magenta: #ff00ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            background: var(--bg);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(45deg, #050505, #111, #050505);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* INTRO LOADER */
+        #loader-wrapper {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+        }
+        
+        .name-container { position: relative; display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; }
+        
+        .hacker-name {
+            position: absolute; font-size: clamp(30px, 8vw, 60px); font-weight: 900;
+            text-transform: uppercase; letter-spacing: 5px; text-align: center; opacity: 0;
+        }
+
+        .name1 { color: var(--cyan); text-shadow: 0 0 25px var(--cyan); animation: popFade 1.5s ease-in-out forwards; }
+        .name2 { color: var(--magenta); text-shadow: 0 0 25px var(--magenta); animation: popFade 1.5s ease-in-out 1.5s forwards; }
+        .name3 { color: #ff0055; text-shadow: 0 0 25px #ff0055; animation: popFade 1.5s ease-in-out 3s forwards; }
+
+        @keyframes popFade {
+            0% { opacity: 0; transform: scale(0.3); filter: blur(10px); }
+            30% { opacity: 1; transform: scale(1.1); filter: blur(0); text-shadow: 0 0 40px currentColor; }
+            70% { opacity: 1; transform: scale(1); filter: blur(0); }
+            100% { opacity: 0; transform: scale(1.8); filter: blur(15px); }
+        }
+
+        #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+
+        /* MAIN APP */
+        .app-container {
+            max-width: 700px; margin: 0 auto; padding: 30px 15px;
+            display: none; opacity: 0;
+            animation: fadeIn 1.2s ease forwards;
+        }
+
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(20px); filter: blur(10px); } 
+            to { opacity: 1; transform: translateY(0); filter: blur(0); } 
+        }
+
+        .blink-neon { animation: neonBlink 2s ease-in-out infinite; }
+        @keyframes neonBlink {
+            0%, 100% { opacity: 1; text-shadow: 0 0 10px var(--neon), 0 0 20px var(--neon); }
+            50% { opacity: 0.7; text-shadow: 0 0 5px var(--melt-pink), 0 0 15px var(--melt-pink); }
+        }
+
+        header { text-align: center; margin-bottom: 40px; }
+
+        .profile-hex {
+            width: 160px; height: 160px;
+            margin: 0 auto 20px;
+            position: relative;
+            padding: 5px;
+            background: linear-gradient(180deg, var(--neon), var(--melt-pink));
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            animation: meltWave 3s ease-in-out infinite;
+        }
+
+        @keyframes meltWave {
+            0%, 100% { transform: scale(1); filter: hue-rotate(0deg); }
+            50% { transform: scale(1.05); filter: hue-rotate(45deg); }
+        }
+
+        .profile-hex img {
+            width: 100%; height: 100%;
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            object-fit: cover;
+            background: #000;
+        }
+
+        h1 { font-family: 'Orbitron', sans-serif; font-size: 2.5rem; color: #fff; text-shadow: 0 0 10px var(--neon); }
+
+        .input-box {
+            background: rgba(0,0,0,0.6); padding: 5px; border-radius: 25px;
+            position: relative; overflow: hidden; margin-bottom: 30px;
+        }
+
+        .input-box::before {
+            content: ''; position: absolute; width: 200%; height: 200%;
+            background: conic-gradient(var(--neon), transparent, var(--melt-pink), transparent);
+            animation: rotateFull 4s linear infinite; top: -50%; left: -50%;
+        }
+
+        @keyframes rotateFull { 100% { transform: rotate(360deg); } }
+
+        input {
+            position: relative; width: 100%; background: #0a0a0a; border: none;
+            padding: 20px; border-radius: 22px; color: #fff; font-size: 1.3rem;
+            text-align: center; outline: none; z-index: 2;
+        }
+
+        .name-card {
+            background: var(--glass); margin-bottom: 15px; padding: 20px;
+            border-radius: 18px; display: flex; justify-content: space-between;
+            align-items: center; border-left: 4px solid var(--neon);
+            backdrop-filter: blur(10px); transition: 0.4s;
+        }
+
+        .copy-btn {
+            background: linear-gradient(45deg, var(--neon), var(--melt-pink));
+            border: none; padding: 12px 20px; border-radius: 12px;
+            color: #fff; font-weight: 900; cursor: pointer;
+        }
+
+        .whatsapp-btn {
+            position: fixed; bottom: 30px; right: 30px; width: 65px; height: 65px;
+            background: #25D366; border-radius: 50%; display: flex;
+            justify-content: center; align-items: center; color: #fff;
+            font-size: 30px; text-decoration: none; z-index: 100;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0px rgba(37, 211, 102, 0.7); }
+            100% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+        }
+    </style>
+</head>
+<body onclick="playMusic()">
+
+    <canvas id="bg-canvas"></canvas>
+    
+    <!-- DANGER BACKGROUND MUSIC -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="popSound" src="https://www.soundjay.com/buttons/sounds/button-21.mp3"></audio>
+
+    <div id="loader-wrapper">
+        <div class="name-container">
+            <div class="hacker-name name1">TALHA KING</div>
+            <div class="hacker-name name2">TALHA BRAND</div>
+            <div class="hacker-name name3">U&T HACKING TOOLS</div>
+        </div>
+    </div>
+
+    <div class="app-container" id="app">
+        <header>
+            <div class="profile-hex">
+                <img src="TALHA.png" alt="Talha King" onerror="this.src='https://via.placeholder.com/150'">
+            </div>
+            <h1 class="blink-neon">TALHA KING</h1>
+            <p style="color: var(--melt-pink); letter-spacing: 5px; font-weight: bold;">NEON ELITE EDITING</p>
+        </header>
+
+        <div class="input-box">
+            <input type="text" id="userInput" placeholder="ENTER YOUR NAME..." oninput="generateNames()">
+        </div>
+
+        <div id="displayArea"></div>
+
+        <div style="text-align: center; margin-top: 50px; color: #444;">
+            <p>© 2026 TALHA KING - TALHA KING PROJECT </p>
+        </div>
+    </div>
+
+    <a href="https://wa.me/923290611098" class="whatsapp-btn"><i class="fab fa-whatsapp"></i></a>
+
+    <script>
+        const bgMusic = document.getElementById('bgMusic');
+
+        // Force Play Music on Click (Browser restriction bypass)
+        function playMusic() {
+            bgMusic.play().catch(e => console.log("Autoplay blocked, waiting for interaction"));
+        }
+
+        window.onload = () => {
+            // Try to play immediately
+            playMusic();
+
+            setTimeout(() => {
+                const loader = document.getElementById('loader-wrapper');
+                const app = document.getElementById('app');
+                loader.style.transition = '0.8s';
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    app.style.display = 'block';
+                }, 800);
+            }, 4500);
+        };
+
+        // Particles
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+        let particles = [];
+        function init() {
+            for (let i = 0; i < 80; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 1,
+                    vy: (Math.random() - 0.5) * 1,
+                    size: Math.random() * 2
+                });
+            }
+        }
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#00f2ff33';
+            particles.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+            });
+            requestAnimationFrame(draw);
+        }
+        init(); draw();
+
+        const decos = [
+            ["꧁☠︎", "☠︎꧂"], ["亗", "亗"], ["༺", "༻"], ["⚡", "⚡"],
+            ["♛", "♛"], ["⚔️", "⚔️"], ["☬", "☬"], ["【", "】"],
+            ["vιp-", "-vιp"], ["$ ", " $"], ["Oғғɪᴄɪᴀʟ", "👑"]
+        ];
+
+        function generateNames() {
+            const input = document.getElementById('userInput').value;
+            const area = document.getElementById('displayArea');
+            const sound = document.getElementById('popSound');
+            if(!input.trim()) { area.innerHTML = ""; return; }
+            sound.currentTime = 0; sound.play();
+            area.innerHTML = "";
+            for(let i=0; i<25; i++) {
+                let deco = decos[i % decos.length];
+                let card = document.createElement('div');
+                card.className = 'name-card';
+                card.innerHTML = `<div class="name-text">${deco[0]} ${input} ${deco[1]}</div>
+                    <button class="copy-btn" onclick="copyIt(this, '${deco[0]} ${input} ${deco[1]}')">COPY</button>`;
+                area.appendChild(card);
+            }
+        }
+
+        function copyIt(btn, text) {
+            navigator.clipboard.writeText(text);
+            btn.innerText = "DONE!";
+            setTimeout(() => { btn.innerText = "COPY"; }, 1000);
+        }
+    </script>
+</body>
+</html>
